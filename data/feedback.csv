@@ -1,0 +1,5 @@
+text,label,predicted,created_at
+Your parcel is on hold. Pay the delivery fee at parcel-update.example,spam,ham,2026-12-02T20:43:06.444483
+hello,ham,ham,2026-12-02T20:45:51.564938
+hello teacher,ham,ham,2026-12-02T20:46:04.332496
+hello,ham,ham,2026-12-02T21:06:11.859240

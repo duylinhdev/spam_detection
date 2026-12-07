@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SPAM Guard — Phân loại thư rác</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span>◆</span> SPAM Guard</div>
+        <nav class="nav">
+          <a class="active" href="#">⌂ &nbsp; Trang chủ</a
+          ><a href="#classifier">⌨ &nbsp; Kiểm tra tin nhắn</a>
+        </nav>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Trung tâm phân loại thư rác</h1>
+            <div class="muted">
+              Naïve Bayes: MNB &amp; BNB • KNN Cosine • TF-IDF
+            </div>
+          </div>
+          <div class="status">● Hệ thống đang hoạt động</div>
+        </header>
+        <section id="classifier" class="workspace">
+          <article class="card message-box">
+            <h2>Kiểm tra nội dung</h2>
+            <textarea
+              id="message"
+              placeholder="Nhập hoặc dán nội dung tin nhắn/email cần kiểm tra..."
+            ></textarea>
+            <div class="actions">
+              <button id="classify-btn" class="btn btn-primary">
+                Phân tích tin nhắn</button
+              ><button id="clear-btn" class="btn btn-ghost">Xóa</button>
+            </div>
+          </article>
+          <article id="result" class="card result">
+            <h2>Kết quả dự đoán</h2>
+            <div id="result-badge" class="badge ham">THƯ HỢP LỆ</div>
+            <div id="probability" class="probability">0%</div>
+            <div class="muted">Xác suất thư rác</div>
+            <div class="bar"><div id="prob-bar"></div></div>
+            <div class="feedback">
+              <button
+                id="spam-feedback"
+                class="btn"
+                style="background: #39202b; color: #fda4af"
+              >
+                Đánh dấu Spam</button
+              ><button
+                id="ham-feedback"
+                class="btn"
+                style="background: #15372f; color: #6ee7b7"
+              >
+                Đánh dấu Ham
+              </button>
+            </div>
+            <div style="margin-top: 12px">
+              <div class="muted">Văn bản sau tiền xử lý</div>
+              <div id="cleaned" class="cleaned"></div>
+            </div>
+          </article>
+        </section>
+        <section
+          id="model-update"
+          class="card section"
+          style="margin-top: 18px"
+        >
+          <h2>Cập nhật mô hình</h2>
+          <div class="muted">
+            Phản hồi đã lưu: <strong id="feedback-count">0</strong>
+          </div>
+          <div class="actions" style="margin-top: 12px">
+            <button id="update-btn" class="btn btn-primary">
+              Huấn luyện lại từ dữ liệu gốc và feedback
+            </button>
+          </div>
+          <div id="update-status" class="muted" style="margin-top: 10px">
+            Chưa cập nhật
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
